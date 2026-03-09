@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraftPadi Artisan Mobile Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .menu {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .toggle {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #fc8302, #d35400);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(252, 131, 0, 0.3);
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        
+        .toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(252, 131, 0, 0.4);
+        }
+        
+        .toggle i {
+            font-size: 24px;
+            color: #fff;
+            transition: transform 0.3s ease;
+        }
+        
+        .menu.active .toggle i {
+            transform: rotate(45deg);
+        }
+        
+        .menu li {
+            position: absolute;
+            list-style: none;
+            left: 0;
+            transform-origin: 100px;
+            transition: all 0.5s ease;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .menu.active li {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .menu li a {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            text-decoration: none;
+            color: #333;
+            font-size: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .menu li a:hover {
+            background: linear-gradient(135deg, #fc8302, #d35400);
+            color: #fff;
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(252, 131, 0, 0.3);
+        }
+        
+        .menu li a i {
+            transition: transform 0.3s ease;
+        }
+        
+        .menu li a:hover i {
+            transform: scale(1.2);
+        }
+        
+        /* Position menu items in a circle */
+        .menu li:nth-child(2) { transform: rotate(0deg); }
+        .menu li:nth-child(3) { transform: rotate(45deg); }
+        .menu li:nth-child(4) { transform: rotate(90deg); }
+        .menu li:nth-child(5) { transform: rotate(135deg); }
+        .menu li:nth-child(6) { transform: rotate(180deg); }
+        .menu li:nth-child(7) { transform: rotate(225deg); }
+        .menu li:nth-child(8) { transform: rotate(270deg); }
+        .menu li:nth-child(9) { transform: rotate(315deg); }
+        
+        .menu.active li:nth-child(2) { transform: rotate(0deg) translateX(100px); }
+        .menu.active li:nth-child(3) { transform: rotate(45deg) translateX(100px); }
+        .menu.active li:nth-child(4) { transform: rotate(90deg) translateX(100px); }
+        .menu.active li:nth-child(5) { transform: rotate(135deg) translateX(100px); }
+        .menu.active li:nth-child(6) { transform: rotate(180deg) translateX(100px); }
+        .menu.active li:nth-child(7) { transform: rotate(225deg) translateX(100px); }
+        .menu.active li:nth-child(8) { transform: rotate(270deg) translateX(100px); }
+        .menu.active li:nth-child(9) { transform: rotate(315deg) translateX(100px); }
+        
+        .menu.active li:nth-child(2) a { transform: rotate(0deg); }
+        .menu.active li:nth-child(3) a { transform: rotate(-45deg); }
+        .menu.active li:nth-child(4) a { transform: rotate(-90deg); }
+        .menu.active li:nth-child(5) a { transform: rotate(-135deg); }
+        .menu.active li:nth-child(6) a { transform: rotate(-180deg); }
+        .menu.active li:nth-child(7) a { transform: rotate(-225deg); }
+        .menu.active li:nth-child(8) a { transform: rotate(-270deg); }
+        .menu.active li:nth-child(9) a { transform: rotate(-315deg); }
+        
+        .info-panel {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 300px;
+        }
+        
+        .info-panel h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .info-panel p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            background: #28a745;
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .status-badge.offline {
+            background: #dc3545;
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .menu li a:hover .tooltip {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="info-panel">
+        <h2>CraftPadi Artisan</h2>
+        <p>Welcome to your mobile portal</p>
+        <span class="status-badge" id="statusBadge">Online</span>
+    </div>
+    
+    <div class="container">
+        <ul class="menu">
+            <div class="toggle">
+                <i class="fas fa-plus"></i>
+            </div>
+            <li>
+                <a href="#" data-action="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span class="tooltip">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" data-action="profile">
+                    <i class="fas fa-user"></i>
+                    <span class="tooltip">Profile</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" data-action="messages">
+                    <i class="fas fa-comment"></i>
+                    <span class="tooltip">Messages</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" data-action="jobs">
+                    <i class="fas fa-briefcase"></i>
+                    <span class="tooltip">Jobs</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" data-action="earnings">
+                    <i class="fas fa-money-bill"></i>
+                    <span class="tooltip">Earnings</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" data-action="reviews">
+                    <i class="fas fa-star"></i>
+                    <span class="tooltip">Reviews</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" data-action="settings">
+                    <i class="fas fa-cog"></i>
+                    <span class="tooltip">Settings</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" data-action="logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="tooltip">Logout</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+    
+    <script>
+        const toggle = document.querySelector('.toggle');
+        const menu = document.querySelector('.menu');
+        const statusBadge = document.getElementById('statusBadge');
+        let isOnline = true;
+        
+        // Toggle menu
+        toggle.addEventListener('click', () => {
+            menu.classList.toggle('active');
+        });
+        
+        // Handle menu actions
+        document.querySelectorAll('.menu li a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const action = link.getAttribute('data-action');
+                handleAction(action);
+                menu.classList.remove('active');
+            });
+        });
+        
+        function handleAction(action) {
+            switch(action) {
+                case 'dashboard':
+                    alert('Opening dashboard...');
+                    window.location.href = '../artisan/dashboard.html';
+                    break;
+                case 'profile':
+                    alert('Opening profile...');
+                    break;
+                case 'messages':
+                    alert('Opening messages...');
+                    break;
+                case 'jobs':
+                    alert('Opening jobs...');
+                    break;
+                case 'earnings':
+                    alert('Opening earnings...');
+                    break;
+                case 'reviews':
+                    alert('Opening reviews...');
+                    break;
+                case 'settings':
+                    alert('Opening settings...');
+                    break;
+                case 'logout':
+                    if (confirm('Are you sure you want to logout?')) {
+                        alert('Logging out...');
+                        window.location.href = '../artisan/login.php';
+                    }
+                    break;
+            }
+        }
+        
+        // Toggle online status
+        statusBadge.addEventListener('click', () => {
+            isOnline = !isOnline;
+            statusBadge.textContent = isOnline ? 'Online' : 'Offline';
+            statusBadge.classList.toggle('offline', !isOnline);
+            
+            // In a real app, this would update the server
+            console.log('Status changed to:', isOnline ? 'Online' : 'Offline');
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!menu.contains(e.target)) {
+                menu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

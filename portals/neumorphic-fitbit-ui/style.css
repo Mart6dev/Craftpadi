@@ -1,0 +1,396 @@
+/* CraftPadi Artisan Mobile Portal - Neumorphic Fitbit UI Style */
+
+* {
+    border: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --hue: 24; /* Orange hue for CraftPadi */
+    --bg: hsl(var(--hue), 10%, 90%);
+    --fg: hsl(var(--hue), 66%, 24%);
+    --primary: hsl(var(--hue), 66%, 44%);
+    --gradient: linear-gradient(145deg, hsl(var(--hue), 10%, 85%), hsl(var(--hue), 10%, 100%));
+    font-size: 16px;
+}
+
+body,
+button {
+    color: var(--fg);
+    font: 1em/1.5 "Nunito", sans-serif;
+}
+
+body {
+    background: var(--bg);
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1.5em 0 0 0;
+}
+
+body:after {
+    content: "";
+    display: block;
+    height: 1.5em;
+    width: 100%;
+}
+
+/* App Container */
+.app {
+    background: var(--bg);
+    border-radius: 2em;
+    box-shadow: 12px 12px 24px hsl(var(--hue), 10%, 75%),
+                -12px -12px 24px hsl(var(--hue), 10%, 95%);
+    overflow: hidden;
+    width: 100%;
+    max-width: 320px;
+    height: 100%;
+    max-height: 640px;
+}
+
+/* Header */
+.header {
+    background: var(--bg);
+    border-radius: 2em 2em 0 0;
+    box-shadow: inset 8px 8px 16px hsl(var(--hue), 10%, 75%),
+                inset -8px -8px 16px hsl(var(--hue), 10%, 95%);
+    padding: 1em;
+    position: relative;
+    z-index: 1;
+}
+
+.header__profile-btn,
+.header__notes-btn {
+    background: var(--bg);
+    border-radius: 50%;
+    cursor: pointer;
+    flex-shrink: 0;
+    height: 3em;
+    width: 3em;
+    position: relative;
+    transition: background 0.15s linear;
+}
+
+.header__profile-btn:hover,
+.header__notes-btn:hover {
+    background: linear-gradient(145deg, hsl(var(--hue), 10%, 85%), hsl(var(--hue), 10%, 100%));
+}
+
+.header__profile-btn:active,
+.header__notes-btn:active {
+    background: linear-gradient(145deg, hsl(var(--hue), 10%, 100%), hsl(var(--hue), 10%, 85%));
+    transition: background 0.15s linear;
+}
+
+.header__profile-btn {
+    box-shadow: 8px 8px 16px hsl(var(--hue), 10%, 75%),
+                -8px -8px 16px hsl(var(--hue), 10%, 95%);
+}
+
+.header__notes-btn {
+    box-shadow: 8px 8px 16px hsl(var(--hue), 10%, 75%),
+                -8px -8px 16px hsl(var(--hue), 10%, 95%);
+}
+
+.header__profile-icon {
+    border-radius: 50%;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.header__notes-btn .icon {
+    display: block;
+    height: 1.5em;
+    margin: auto;
+    width: 1.5em;
+}
+
+/* Main Content */
+.main {
+    background: var(--bg);
+    border-radius: 0 0 2em 2em;
+    box-shadow: inset 8px 8px 16px hsl(var(--hue), 10%, 75%),
+                inset -8px -8px 16px hsl(var(--hue), 10%, 95%);
+    padding: 1em;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    height: calc(100% - 6em);
+}
+
+.main::-webkit-scrollbar {
+    width: 0;
+}
+
+/* Date Navigation */
+.main__date-nav {
+    background: var(--bg);
+    border-radius: 1.5em;
+    box-shadow: 8px 8px 16px hsl(var(--hue), 10%, 75%),
+                -8px -8px 16px hsl(var(--hue), 10%, 95%);
+    padding: 0.75em 1em;
+    margin-bottom: 1.5em;
+}
+
+.main__date-arrow-btn,
+.main__date-edit-btn {
+    background: var(--bg);
+    border-radius: 0.75em;
+    cursor: pointer;
+    font-size: 1.25em;
+    line-height: 1.5;
+    padding: 0.25em 0.5em;
+    transition: background 0.15s linear;
+}
+
+.main__date-arrow-btn:hover,
+.main__date-edit-btn:hover {
+    background: linear-gradient(145deg, hsl(var(--hue), 10%, 85%), hsl(var(--hue), 10%, 100%));
+}
+
+.main__date-arrow-btn:active,
+.main__date-edit-btn:active {
+    background: linear-gradient(145deg, hsl(var(--hue), 10%, 100%), hsl(var(--hue), 10%, 85%));
+    transition: background 0.15s linear;
+}
+
+.main__date {
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Stats Grid */
+.main__stat-blocks {
+    display: grid;
+    gap: 1.5em;
+    margin-bottom: 1.5em;
+}
+
+.main__stat-block {
+    background: var(--bg);
+    border-radius: 1.5em;
+    box-shadow: 8px 8px 16px hsl(var(--hue), 10%, 75%),
+                -8px -8px 16px hsl(var(--hue), 10%, 95%);
+    padding: 1.5em;
+    text-align: center;
+}
+
+.main__stat-block--lg {
+    grid-column: 1 / -1;
+}
+
+.main__stat-graph {
+    border-radius: 50%;
+    height: 6em;
+    margin: 0 auto 1em;
+    position: relative;
+    width: 6em;
+}
+
+.main__stat-graph--filled {
+    background: conic-gradient(var(--primary) 0deg 216deg, var(--bg) 216deg);
+    box-shadow: inset 4px 4px 8px hsl(var(--hue), 10%, 75%),
+                inset -4px -4px 8px hsl(var(--hue), 10%, 95%);
+}
+
+.main__stat-graph--filled:before {
+    background: var(--bg);
+    border-radius: 50%;
+    box-shadow: 4px 4px 8px hsl(var(--hue), 10%, 75%),
+                -4px -4px 8px hsl(var(--hue), 10%, 95%);
+    content: "";
+    display: block;
+    height: 4.8em;
+    position: absolute;
+    top: 0.6em;
+    left: 0.6em;
+    width: 4.8em;
+}
+
+.main__stat-value {
+    font-size: 2em;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.25em;
+}
+
+.main__stat-label {
+    font-size: 0.875em;
+    opacity: 0.7;
+}
+
+/* Activity List */
+.main__activity-list {
+    background: var(--bg);
+    border-radius: 1.5em;
+    box-shadow: 8px 8px 16px hsl(var(--hue), 10%, 75%),
+                -8px -8px 16px hsl(var(--hue), 10%, 95%);
+    padding: 1em;
+}
+
+.main__activity-item {
+    align-items: center;
+    display: flex;
+    padding: 0.75em 0;
+}
+
+.main__activity-item:not(:last-child) {
+    border-bottom: 1px solid hsl(var(--hue), 10%, 85%);
+}
+
+.main__activity-icon {
+    background: var(--primary);
+    border-radius: 50%;
+    color: hsl(var(--hue), 10%, 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.5em;
+    margin-right: 1em;
+    width: 2.5em;
+}
+
+.main__activity-content {
+    flex: 1;
+}
+
+.main__activity-title {
+    font-weight: 700;
+    margin-bottom: 0.25em;
+}
+
+.main__activity-time {
+    font-size: 0.875em;
+    opacity: 0.7;
+}
+
+.main__activity-amount {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* Status Toggle */
+.main__status-toggle {
+    background: var(--bg);
+    border-radius: 1.5em;
+    box-shadow: 8px 8px 16px hsl(var(--hue), 10%, 75%),
+                -8px -8px 16px hsl(var(--hue), 10%, 95%);
+    padding: 1.5em;
+    text-align: center;
+    margin-top: 1.5em;
+}
+
+.toggle-switch {
+    position: relative;
+    width: 60px;
+    height: 30px;
+    margin: 0 auto;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: hsl(var(--hue), 10%, 75%);
+    transition: .4s;
+    border-radius: 34px;
+    box-shadow: inset 2px 2px 4px hsl(var(--hue), 10%, 65%),
+                inset -2px -2px 4px hsl(var(--hue), 10%, 85%);
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 4px;
+    bottom: 4px;
+    background-color: hsl(var(--hue), 10%, 95%);
+    transition: .4s;
+    border-radius: 50%;
+    box-shadow: 2px 2px 4px hsl(var(--hue), 10%, 75%),
+                -2px -2px 4px hsl(var(--hue), 10%, 95%);
+}
+
+input:checked + .toggle-slider {
+    background-color: var(--primary);
+    box-shadow: inset 2px 2px 4px hsl(var(--hue), 56%, 34%),
+                inset -2px -2px 4px hsl(var(--hue), 56%, 54%);
+}
+
+input:checked + .toggle-slider:before {
+    transform: translateX(30px);
+    background-color: hsl(var(--hue), 10%, 100%);
+    box-shadow: 2px 2px 4px hsl(var(--hue), 56%, 34%),
+                -2px -2px 4px hsl(var(--hue), 56%, 54%);
+}
+
+.toggle-label {
+    margin-top: 10px;
+    font-weight: 600;
+    color: var(--fg);
+}
+
+/* Responsive Design */
+@media (min-width: 640px) {
+    .app {
+        max-width: 400px;
+        max-height: 800px;
+    }
+}
+
+/* CraftPadi Specific Styles */
+.craftpadi-brand {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.craftpadi-status {
+    background: var(--primary);
+    color: white;
+    padding: 0.25em 0.75em;
+    border-radius: 1em;
+    font-size: 0.875em;
+    font-weight: 600;
+}
+
+/* Animation Classes */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.main__activity-item {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Touch-friendly sizing */
+@media (pointer: coarse) {
+    .header__profile-btn,
+    .header__notes-btn {
+        height: 3.5em;
+        width: 3.5em;
+    }
+    
+    .main__date-arrow-btn,
+    .main__date-edit-btn {
+        font-size: 1.5em;
+        padding: 0.5em 0.75em;
+    }
+    
+    .main__stat-graph {
+        height: 7em;
+        width: 7em;
+    }
+}

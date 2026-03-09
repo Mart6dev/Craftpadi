@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>CraftPadi Artisan Dashboard</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <button class="header__profile-btn" type="button">
+                <img class="header__profile-icon" alt="Artisan Profile" src="https://i.ibb.co/B3hj9jv/mr-trololo-icon.png" width="48" height="48">
+            </button>
+            <button class="header__notes-btn" type="button" title="Notifications">
+                <i class="fas fa-bell"></i>
+            </button>
+        </header>
+        <main>
+            <div class="main__date-nav">
+                <button class="main__date-arrow-btn" type="button">
+                    <i class="fas fa-chevron-left"></i>
+                    <span class="sr-only">Previous</span>
+                </button>
+                <div class="main__date">
+                    <strong>Today</strong>
+                </div>
+                <button class="main__date-edit-btn" type="button">Edit</button>
+            </div>
+            <div class="main__stat-blocks">
+                <div class="main__stat-block main__stat-block--lg">
+                    <div class="main__stat-graph main__stat-graph--filled"></div>
+                    <div class="main__stat-value">60%</div>
+                    <div class="main__stat-label">Jobs Completed</div>
+                </div>
+                <div class="main__stat-block">
+                    <div class="main__stat-value">GHS 450</div>
+                    <div class="main__stat-label">Today's Earnings</div>
+                </div>
+                <div class="main__stat-block">
+                    <div class="main__stat-value">4.8</div>
+                    <div class="main__stat-label">Average Rating</div>
+                </div>
+            </div>
+            <div class="main__activity-list">
+                <div class="main__activity-item">
+                    <div class="main__activity-icon">
+                        <i class="fas fa-wrench"></i>
+                    </div>
+                    <div class="main__activity-content">
+                        <div class="main__activity-title">Plumbing Job Completed</div>
+                        <div class="main__activity-time">2 hours ago</div>
+                    </div>
+                    <div class="main__activity-amount">+GHS 150</div>
+                </div>
+                <div class="main__activity-item">
+                    <div class="main__activity-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="main__activity-content">
+                        <div class="main__activity-title">Electrical Repair</div>
+                        <div class="main__activity-time">5 hours ago</div>
+                    </div>
+                    <div class="main__activity-amount">+GHS 200</div>
+                </div>
+                <div class="main__activity-item">
+                    <div class="main__activity-icon">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <div class="main__activity-content">
+                        <div class="main__activity-title">Carpentry Work</div>
+                        <div class="main__activity-time">Yesterday</div>
+                    </div>
+                    <div class="main__activity-amount">+GHS 100</div>
+                </div>
+            </div>
+            <div class="main__status-toggle">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="onlineToggle">
+                    <span class="toggle-slider"></span>
+                </label>
+                <div class="toggle-label">Go Online</div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        // Toggle online status
+        document.getElementById('onlineToggle').addEventListener('change', function() {
+            const label = document.querySelector('.toggle-label');
+            label.textContent = this.checked ? 'Go Offline' : 'Go Online';
+            
+            // In a real app, this would update the server
+            console.log('Online status:', this.checked);
+            
+            // Show notification
+            if (this.checked) {
+                showNotification('You are now online and available for jobs!');
+            } else {
+                showNotification('You are now offline. You won\'t receive job notifications.');
+            }
+        });
+        
+        // Handle notifications
+        document.querySelector('.header__notes-btn').addEventListener('click', function() {
+            showNotification('You have 3 new job notifications!');
+        });
+        
+        // Handle profile
+        document.querySelector('.header__profile-btn').addEventListener('click', function() {
+            showNotification('Profile section would open here');
+        });
+        
+        // Handle date navigation
+        document.querySelector('.main__date-arrow-btn').addEventListener('click', function() {
+            showNotification('Previous day view');
+        });
+        
+        document.querySelector('.main__date-edit-btn').addEventListener('click', function() {
+            showNotification('Date picker would open here');
+        });
+        
+        // Handle activity items
+        document.querySelectorAll('.main__activity-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const title = this.querySelector('.main__activity-title').textContent;
+                showNotification(`Viewing details: ${title}`);
+            });
+        });
+        
+        // Notification function
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #fc8302, #d35400);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(252, 131, 0, 0.3);
+                z-index: 1000;
+                font-weight: 600;
+                animation: slideIn 0.3s ease-out;
+            `;
+            notification.textContent = message;
+            
+            // Add animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+        
+        // Simulate real-time updates
+        setInterval(() => {
+            const onlineToggle = document.getElementById('onlineToggle');
+            if (onlineToggle.checked) {
+                // Random chance of getting a new job notification
+                if (Math.random() > 0.95) {
+                    showNotification('New job request available! Check your jobs.');
+                }
+            }
+        }, 10000); // Check every 10 seconds
+        
+        // Initialize
+        console.log('CraftPadi Artisan Dashboard loaded');
+    </script>
+</body>
+</html>

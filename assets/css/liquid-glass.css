@@ -1,0 +1,383 @@
+/* CRAFTPADI - ULTRA LIQUID GLASS ENGINE */
+:root {
+    --primary-purple: #7828C8;
+    --accent-orange: #FF6B00;
+    --glass-white: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --text-dark: #1A1A1A;
+    --text-light: #FFFFFF;
+}
+
+body {
+    /* A soft, premium animated background gradient */
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+}
+
+/* The Core Liquid Glass Panel Class */
+.liquid-panel {
+    background: var(--glass-white);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: 0 30px 60px rgba(120, 40, 200, 0.1), 
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    padding: 40px;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.liquid-panel:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 40px 80px rgba(255, 107, 0, 0.15), 
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Premium Gradient Buttons */
+.btn-liquid {
+    background: linear-gradient(135deg, var(--primary-purple), var(--accent-orange));
+    color: var(--text-light);
+    border: none;
+    border-radius: 50px;
+    padding: 16px 32px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 10px 20px rgba(120, 40, 200, 0.3);
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-liquid:hover {
+    box-shadow: 0 15px 30px rgba(255, 107, 0, 0.4);
+    transform: scale(1.02);
+}
+
+/* Navigation Header */
+.liquid-header {
+    background: var(--glass-white);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border-bottom: 1px solid var(--glass-border);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 15px 0;
+}
+
+.liquid-nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.liquid-brand {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--text-dark);
+    text-decoration: none;
+}
+
+.liquid-brand i {
+    color: var(--primary-purple);
+    margin-right: 10px;
+    font-size: 28px;
+}
+
+.liquid-brand span {
+    background: linear-gradient(135deg, var(--primary-purple), var(--accent-orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.liquid-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    align-items: center;
+}
+
+.liquid-menu a {
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.liquid-menu a:hover {
+    color: var(--primary-purple);
+}
+
+/* Hero Section */
+.liquid-hero {
+    position: relative;
+    padding: 180px 0 140px;
+    overflow: hidden;
+}
+
+.liquid-hero::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    left: -100px;
+    width: 500px;
+    height: 500px;
+    background: var(--primary-purple);
+    filter: blur(150px);
+    opacity: 0.4;
+    z-index: -1;
+    border-radius: 50%;
+}
+
+.liquid-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    background: var(--accent-orange);
+    filter: blur(120px);
+    opacity: 0.3;
+    z-index: -1;
+    border-radius: 50%;
+}
+
+.liquid-hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.liquid-badge {
+    background: rgba(120, 40, 200, 0.1);
+    color: var(--primary-purple);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.liquid-title {
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    color: var(--text-dark);
+}
+
+.liquid-title span {
+    background: linear-gradient(135deg, var(--primary-purple), var(--accent-orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.liquid-subtitle {
+    font-size: 20px;
+    color: #555;
+    max-width: 600px;
+    margin: 0 auto 50px;
+}
+
+.liquid-search {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    border-radius: 60px;
+}
+
+.liquid-search input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    font-size: 18px;
+    outline: none;
+    color: var(--text-dark);
+}
+
+.liquid-search input::placeholder {
+    color: #999;
+}
+
+/* Feature Cards */
+.liquid-features {
+    padding: 100px 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.liquid-features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 60px;
+}
+
+.liquid-feature-card {
+    background: var(--glass-white);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 40px;
+    text-align: center;
+    transition: all 0.4s ease;
+}
+
+.liquid-feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 40px 80px rgba(255, 107, 0, 0.15);
+}
+
+.liquid-feature-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary-purple), var(--accent-orange));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 32px;
+    color: white;
+}
+
+.liquid-feature-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+.liquid-feature-desc {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Footer */
+.liquid-footer {
+    background: var(--glass-white);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border-top: 1px solid var(--glass-border);
+    padding: 60px 0 30px;
+    margin-top: 100px;
+}
+
+.liquid-footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+}
+
+.liquid-footer-section h3 {
+    color: var(--primary-purple);
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.liquid-footer-links {
+    list-style: none;
+}
+
+.liquid-footer-links li {
+    margin-bottom: 10px;
+}
+
+.liquid-footer-links a {
+    color: #666;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.liquid-footer-links a:hover {
+    color: var(--primary-purple);
+}
+
+.liquid-footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    margin-top: 30px;
+    border-top: 1px solid var(--glass-border);
+    color: #666;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .liquid-title {
+        font-size: 48px;
+    }
+    
+    .liquid-hero {
+        padding: 140px 0 100px;
+    }
+    
+    .liquid-menu {
+        display: none;
+    }
+    
+    .liquid-features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .liquid-footer-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Form Elements */
+.liquid-input {
+    background: var(--glass-white);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 16px 20px;
+    font-size: 16px;
+    color: var(--text-dark);
+    outline: none;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.liquid-input:focus {
+    border-color: var(--primary-purple);
+    box-shadow: 0 0 0 3px rgba(120, 40, 200, 0.1);
+}
+
+.liquid-input::placeholder {
+    color: #999;
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+.liquid-float {
+    animation: float 6s ease-in-out infinite;
+}
